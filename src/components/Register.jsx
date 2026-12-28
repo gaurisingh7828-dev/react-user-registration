@@ -35,10 +35,12 @@ useEffect(() => {
         arr[edit]=FromData
         setUsers(arr)
         setEdit(null)
+         localStorage.setItem("Users", JSON.stringify(arr));
     }
     
    else{
      setUsers([...Users,FromData])
+        localStorage.setItem("Users", JSON.stringify(arr));
    }
     setFromData({
         name:"",
