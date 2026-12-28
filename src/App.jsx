@@ -3,13 +3,18 @@ import React ,{useState}from 'react'
 import Register from "./components/Register"
 import UserCard from "./components/UserCard"
 const App = () => {
-   const [Users,setUsers]=useState([])
+   // const [Users,setUsers]=useState([])
+
+    const [Users,setUsers]=useState(JSON.parse(localStorage.getItem("Users"))||[],)
+  
+
    const [Edit,setEdit]=useState(null)
 
    let del=(idx)=>{
  let arr=Users.filter((val,index)=>{
   return index!=idx})
      setUsers(arr)
+         localStorage.setItem("Users", JSON.stringify(arr));
 }
 
 
